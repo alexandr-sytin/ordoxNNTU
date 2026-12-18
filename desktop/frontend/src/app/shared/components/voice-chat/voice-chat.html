@@ -5,5 +5,8 @@
             Current voice chat: {{chatManager.selectedVoiceChannel()!.name}}
         </span>
         <button type="button" class="leave-call" aria-label="Leave voice channel" title="Leave voice channel" (click)="leave()">📞</button>
+        <button class="mic-button" [class.muted]="voiceManager.isMuted()" (click)="onMicClick()" [title]="voiceManager.isMuted() ? 'Включить микрофон' : 'Выключить микрофон'" type="button">
+            {{ voiceManager.isMuted() ? 'Вкл. звук' : 'Выкл. звук' }}
+        </button>
     </div>
 }

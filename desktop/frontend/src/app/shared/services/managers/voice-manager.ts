@@ -14,6 +14,7 @@ export class VoiceManager {
     private signaling = inject(WebrtcSignalingService);
     private microphone: MediaStream | null = null;
     connectionStatus: WritableSignal<undefined | RTCPeerConnectionState> = signal(undefined);
+    isMuted: WritableSignal<boolean> = signal(false);
     private signalingSubscription: Subscription | null = null;
 
     async connect(channelUID: string) {
@@ -53,8 +54,9 @@ export class VoiceManager {
             await this.signaling.connect();
             console.log('Signaling OK');
 
-            this.microphone = await navigator.mediaDevices.getUserMedia({audio: true});
-            for (let track of this.microphone.getTracks()) {
+            this.microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+            for (const track of this.microphone.getTracks()) {
+                track.enabled = !this.isMuted();
                 conn.addTrack(track);
             }
             console.log('Microphone OK');
@@ -137,6 +139,16 @@ export class VoiceManager {
         return this.connectionStatus();
     }
 
+    toggleMicrophone(): void {
+        const track = this.microphone?.getAudioTracks()[0];
+        if (!track) {
+            console.warn('Нет активного микрофона - мьют невозможен');
+            return;
+        }
+        this.isMuted.update(muted => !muted);
+        track.enabled = !this.isMuted();
+    }
+
     disconnect() {
         this.attempt++;
         this.signalingSubscription?.unsubscribe();
@@ -149,6 +161,8 @@ export class VoiceManager {
         this.conn = null;
 
         this.signaling.disconnect();
+
+        this.isMuted.set(false);
     }
 
     private waitForICE(conn: RTCPeerConnection): Promise<void> {

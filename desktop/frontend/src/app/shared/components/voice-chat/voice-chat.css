@@ -27,3 +27,42 @@ span:nth-child(2) {
 .leave-call:hover {
     background: #ff62734a;
 }
+
+.mic-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(30, 41, 59, 0.55);
+    backdrop-filter: blur(8px);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mic-button:hover {
+    background: rgba(51, 65, 85, 0.75);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.mic-button:active {
+    transform: scale(0.97);
+}
+
+.mic-button.muted {
+    background: rgba(244, 63, 94, 0.22);
+    border-color: rgba(244, 63, 94, 0.55);
+    color: #fecdd3;
+}
+
+.mic-button.muted:hover {
+    background: rgba(244, 63, 94, 0.32);
+    border-color: rgba(244, 63, 94, 0.75);
+}

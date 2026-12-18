@@ -1,4 +1,4 @@
-import { execSync, execFileSync } from 'node:child_process';
+import {execSync, execFileSync} from 'node:child_process';
 
 let version = '0.0.0-dev';
 

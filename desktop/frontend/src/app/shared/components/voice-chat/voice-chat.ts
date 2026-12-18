@@ -29,4 +29,7 @@ export class VoiceChat {
         }
 
     }
+    onMicClick(): void {
+        this.voiceManager.toggleMicrophone();
+    }
 }
