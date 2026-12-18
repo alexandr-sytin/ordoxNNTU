@@ -2,32 +2,67 @@
     display: block;
 }
 .container {
-    position: relative;
-    padding: 7px var(--gutter) 7px calc(var(--gutter) + 50px);
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 2px var(--gutter);
     overflow-wrap: anywhere;
 }
-.avatar {
-    position: absolute;
-    left: var(--gutter);
-    bottom: 7px;
+.container.own {
+    justify-content: flex-end;          /* свои сообщения вправо */
+}
+.avatar-slot {
+    flex: none;
     width: 38px;
+    height: 38px;
+}
+.avatar {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #2f3f5c;
+    font-weight: 600;
+    user-select: none;
+}
+.body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: min(66ch, 80%);
+}
+.container.own .body {
+    align-items: flex-end;
 }
 .user {
     font-size: 0.84rem;
     font-weight: 600;
     color: var(--accent);
-    margin: 0 0 4px 12px;
+    margin: 4px 0 4px 12px;
 }
 .message {
     white-space: pre-wrap;
     width: fit-content;
-    max-width: min(66ch, 94%);
     padding: 10px 16px;
     background: #202b40;
-    border-radius: 20px 20px 20px 6px;
+    border-radius: 6px 20px 20px 6px;
     box-shadow: inset 0 1px #ffffff0e;
     transition: var(--feedback);
 }
+.container.first .message {
+    border-top-left-radius: 20px;       /* у первого в группе верх скруглён */
+}
 .message:hover {
     background: #28364d;
+}
+.container.own .message {
+    background: color-mix(in srgb, var(--accent) 38%, #202b40);
+    border-radius: 20px 6px 6px 20px;
+}
+.container.own.first .message {
+    border-top-right-radius: 20px;
+}
+.container.own .message:hover {
+    background: color-mix(in srgb, var(--accent) 46%, #202b40);
 }

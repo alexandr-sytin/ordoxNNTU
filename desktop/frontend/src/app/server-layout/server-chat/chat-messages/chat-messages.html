@@ -1,7 +1,14 @@
 <div class="messages">
-    @for (message of chatMessages(); track message.id){
-        <message
-            [message]="message"
-        />
+    @for (group of groups(); track group.key) {
+        <div class="group" [class.own]="group.isOwn">
+            @for (message of group.messages; track message.id; let first = $first; let last = $last) {
+                <message
+                    [message]="message"
+                    [own]="group.isOwn"
+                    [first]="first"
+                    [last]="last"
+                />
+            }
+        </div>
     }
 </div>
