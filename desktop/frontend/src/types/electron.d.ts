@@ -4,6 +4,10 @@ declare global {
     interface Window {
         electronAPI: {
             addServer(server: ServerModel): Promise<boolean>;
+            setServerAvatar(
+                server: ServerModel,
+                avatarDataUrl: string | null
+            ): Promise<boolean>;
             removeServer(server: ServerModel): Promise<void>;
             getConfig(): Promise<ConfigModel>;
 

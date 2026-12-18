@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, HostListener } from '@angular/core';
 import { MessageModel } from '../../data/models/message.models';
 
 @Component({
@@ -11,17 +11,54 @@ export class Message {
     @Input() message: MessageModel = {
         id: -1,
         author: {
-            uid: '',                       // ← без этого будет ошибка компиляции
+            uid: '',
             username: 'undefined author',
             avatarPath: '',
         },
         content: 'undefined content',
     };
+
     @Input() own = false;
     @Input() first = true;
     @Input() last = true;
 
+    contextMenuVisible = false;
+
+    menuX = 0;
+    menuY = 0;
+
     get initial(): string {
         return this.message.author.username.charAt(0).toUpperCase();
+    }
+
+    openContextMenu(event: MouseEvent) {
+        event.preventDefault();
+
+        if (this.contextMenuVisible) {
+            this.contextMenuVisible = false;
+            return;
+        }
+
+        this.contextMenuVisible = true;
+    }
+
+    async copyMessage() {
+        try {
+            await navigator.clipboard.writeText(this.message.content);
+        } catch (error) {
+            console.error('Failed to copy message:', error);
+        }
+
+        this.contextMenuVisible = false;
+    }
+
+    @HostListener('document:click')
+    closeContextMenu() {
+        this.contextMenuVisible = false;
+    }
+
+    @HostListener('document:keydown.escape')
+    closeContextMenuOnEscape() {
+        this.contextMenuVisible = false;
     }
 }

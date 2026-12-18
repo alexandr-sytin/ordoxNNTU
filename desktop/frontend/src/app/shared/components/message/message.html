@@ -1,15 +1,37 @@
-<div class="container" [class.own]="own" [class.first]="first" [class.last]="last">
-    @if (!own) {
+<div class="container"
+     [class.own]="own"
+     [class.first]="first"
+     [class.last]="last"
+     (contextmenu)="openContextMenu($event)">
+
+    <div class="user">
         <div class="avatar-slot">
             @if (last) {
                 <div class="avatar" aria-hidden="true">{{ initial }}</div>
             }
         </div>
-    }
+    </div>
+
     <div class="body">
         @if (first && !own) {
             <div class="user">{{ message.author.username }}</div>
         }
+
         <div class="message">{{ message.content }}</div>
     </div>
+
+    @if (contextMenuVisible) {
+        <div
+            class="context-menu"
+            [style.left.px]="menuX"
+            [style.top.px]="menuY"
+            (click)="$event.stopPropagation()">
+
+            <button
+                type="button"
+                (click)="copyMessage()">
+                <span>Копировать</span>
+            </button>
+        </div>
+    }
 </div>

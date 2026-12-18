@@ -1,6 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
 import { AssuranceModal } from '../../shared/modal/assurance-modal/assurance-modal';
+import { AuthService } from '../../shared/services/auth/auth.service';
 import { UsersService } from '../../shared/services/data-owners/users-service';
 import { filter, switchMap } from 'rxjs';
 
@@ -11,12 +12,23 @@ import { filter, switchMap } from 'rxjs';
     templateUrl: './users-settings.html',
 })
 export class UsersSettings {
+    private readonly currentUser = inject(AuthService).currentUser;
     private readonly usersService = inject(UsersService);
     private readonly dialog = inject(Dialog);
 
     readonly users = this.usersService.users;
 
+    canBan(uid: string): boolean {
+        const currentUid = this.currentUser()?.uid;
+
+        if (!currentUid) return false;
+
+        return currentUid !== uid;
+    }
+
     banUserReq(uid: string) {
+        if (!this.canBan(uid)) return;
+
         const ref = this.dialog.open(AssuranceModal, {
             data: {
                 title: 'Ban user',

@@ -16,3 +16,9 @@ export interface CreateServerRequest {
     password: string;
     domain: string;
 }
+
+export interface ServerModel {
+    domain: string
+    port: number
+    avatarDataUrl?: string
+}

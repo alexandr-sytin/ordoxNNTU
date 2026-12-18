@@ -6,7 +6,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
     addServer: (server: ServerModel): Promise<boolean> => ipcRenderer.invoke('add-server', server),
     removeServer: (server: ServerModel):Promise<void> => ipcRenderer.invoke('remove-server', server),
     getConfig: (): Promise<ConfigModel> => ipcRenderer.invoke('get-config'),
-
+    setServerAvatar: (
+        server: ServerModel,
+        avatarDataUrl: string | null
+    ): Promise<boolean> =>
+        ipcRenderer.invoke('set-server-avatar', server, avatarDataUrl),
     hideWin: (): Promise<ConfigModel> => ipcRenderer.invoke('hide-win'),
     minmaxWin: (): Promise<void> => ipcRenderer.invoke('min-max-win'),
     closeWin: (): Promise<ConfigModel> => ipcRenderer.invoke('close-win'),

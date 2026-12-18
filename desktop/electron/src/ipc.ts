@@ -1,5 +1,11 @@
 import {ipcMain, app, BrowserWindow} from 'electron'
-import {configAddServer, configRemoveServer, loadConfig} from "./storage/storage";
+import {
+    configAddServer,
+    configRemoveServer,
+    configSetServerAvatar,
+    loadConfig
+} from "./storage/storage";
+
 import {CreateServerRequest, ServerModel} from "./models/models";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
@@ -17,7 +23,11 @@ ipcMain.handle('get-config', async () => {
 })
 
 ipcMain.handle('add-server', (_event, server: ServerModel) => configAddServer(server))
-
+ipcMain.handle(
+    'set-server-avatar',
+    (_event, server: ServerModel, avatarDataUrl: string | null) =>
+        configSetServerAvatar(server, avatarDataUrl)
+)
 ipcMain.handle('remove-server', async (event, server: ServerModel) => {
     try {
         console.log("remove server event handled")

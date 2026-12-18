@@ -6,12 +6,37 @@
      [cdkContextMenuTriggerFor]="contextMenu"
     (click)="choose()"
 >
-    {{name}}
+    @if (server.avatarDataUrl) {
+        <img
+            class="server-avatar"
+            [src]="server.avatarDataUrl"
+            alt="Server avatar"
+        >
+    } @else {
+        {{name}}
+    }
 </div>
 <ng-template #contextMenu>
     <div class="context-menu" cdkMenu>
+        <button cdkMenuItem (cdkMenuItemTriggered)="avatarInput.click()">
+            Change avatar
+        </button>
+
+        @if (server.avatarDataUrl) {
+            <button cdkMenuItem (cdkMenuItemTriggered)="resetAvatar()">
+                Reset avatar
+            </button>
+        }
+
         <button cdkMenuItem (cdkMenuItemTriggered)="remove()">
             Remove server
         </button>
     </div>
 </ng-template>
+<input
+    #avatarInput
+    class="avatar-input"
+    type="file"
+    accept="image/*"
+    (change)="onAvatarSelected($event)"
+>
