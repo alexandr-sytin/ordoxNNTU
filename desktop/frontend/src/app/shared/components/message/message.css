@@ -31,3 +31,7 @@
 .message:hover {
     background: #28364d;
 }
+
+.context-menu {
+    margin: 4px;
+}
