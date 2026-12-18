@@ -73,5 +73,32 @@ function configRemoveServer(target: ServerModel) {
         await saveConfig(config);
     });
 }
+function configSetServerAvatar(
+    target: ServerModel,
+    avatarDataUrl: string | null
+) {
+    return enqueue(async () => {
+        const config = await readConfig();
 
-export { configAddServer, loadConfig, configRemoveServer }
+        const server = config.servers.find(item =>
+            matches(item, target)
+        );
+
+        if (!server) return false;
+
+        if (avatarDataUrl) {
+            server.avatarDataUrl = avatarDataUrl;
+        } else {
+            delete server.avatarDataUrl;
+        }
+
+        await saveConfig(config);
+        return true;
+    });
+}
+export {
+    configAddServer,
+    loadConfig,
+    configRemoveServer,
+    configSetServerAvatar
+}

@@ -32,7 +32,51 @@ export class ServerItem {
         this.color = this.hslFromDomain(this.server.domain, 50, 40)
         this.color_hover = this.hslFromDomain(this.server.domain, 50, 30)
     }
+    async resetAvatar() {
+        await this.serversManager.setServerAvatar(this.server, null);
 
+        this.server = {
+            ...this.server,
+            avatarDataUrl: undefined
+        };
+    }
+
+    async onAvatarSelected(event: Event) {
+        const input = event.target as HTMLInputElement;
+        const file = input.files?.[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            input.value = '';
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            input.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = async () => {
+            if (typeof reader.result === 'string') {
+                await this.serversManager.setServerAvatar(
+                    this.server,
+                    reader.result
+                );
+
+                this.server = {
+                    ...this.server,
+                    avatarDataUrl: reader.result
+                };
+            }
+
+            input.value = '';
+        };
+
+        reader.readAsDataURL(file);
+    }
     private nameFromDomain(domain: string): string {
         return domain
             .split('.')

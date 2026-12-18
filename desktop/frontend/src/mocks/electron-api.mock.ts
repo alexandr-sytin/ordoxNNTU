@@ -26,6 +26,25 @@ export const mockElectronAPI = {
         config.servers.push(server);
         return true;
     },
+    async setServerAvatar(
+        server: ServerModel,
+        avatarDataUrl: string | null
+    ) {
+        const found = config.servers.find(
+            s => s.domain === server.domain &&
+                s.port === server.port
+        );
+
+        if (!found) return false;
+
+        if (avatarDataUrl) {
+            found.avatarDataUrl = avatarDataUrl;
+        } else {
+            delete found.avatarDataUrl;
+        }
+
+        return true;
+    },
 
     async removeServer(server: ServerModel) {
         config.servers = config.servers.filter(s => s.domain !== server.domain || s.port !== server.port);

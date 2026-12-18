@@ -22,7 +22,38 @@ export class ServersManager {
 
         return `https://${server.domain}:${server.port}`;
     });
+    async setServerAvatar(
+        target: ServerModel,
+        avatarDataUrl: string | null
+    ): Promise<void> {
+        if (!this.platform.isElectron) return;
 
+        const updated = await window.electronAPI.setServerAvatar(
+            target,
+            avatarDataUrl
+        );
+
+        if (!updated) return;
+
+        const matches = (server: ServerModel) =>
+            server.domain.trim().toLowerCase() ===
+            target.domain.trim().toLowerCase() &&
+            server.port === target.port;
+
+        this.knownServers.update(servers =>
+            servers.map(server =>
+                matches(server)
+                    ? { ...server, avatarDataUrl: avatarDataUrl ?? undefined }
+                    : server
+            )
+        );
+
+        this.currentServer.update(server =>
+            server && matches(server)
+                ? { ...server, avatarDataUrl: avatarDataUrl ?? undefined }
+                : server
+        );
+    }
     readonly wsOrigin = computed(() => {
         const origin = this.httpOrigin();
 
