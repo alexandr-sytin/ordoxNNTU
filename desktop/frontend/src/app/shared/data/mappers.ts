@@ -10,6 +10,7 @@ export function mapMessage(dtoMessage: GetMessageResponse): MessageModel{
     let mappedMessage: MessageModel = {
         id: dtoMessage.message_id,
         author: {
+            uid: dtoMessage.author.uid,
             username: dtoMessage.author.username,
             avatarPath: dtoMessage.author.avatar_path,
         },

@@ -1,6 +1,7 @@
 import {
     afterNextRender,
     Component,
+    computed,
     effect,
     ElementRef,
     inject,
@@ -10,6 +11,8 @@ import {
 } from '@angular/core';
 import { ChatManager } from '../../../shared/services/managers/chat-manager';
 import { Message } from '../../../shared/components/message/message';
+import { AuthService } from '../../../shared/services/auth/auth.service';
+import { groupMessages } from '../../../shared/data/message-groups';
 
 @Component({
     imports: [Message],
@@ -20,23 +23,15 @@ import { Message } from '../../../shared/components/message/message';
 export class ChatMessages {
     chatManager = inject(ChatManager);
     chatMessages = this.chatManager.messages;
+    private auth = inject(AuthService);
+    groups = computed(() =>                                                  // ← новый
+        groupMessages(this.chatMessages(), this.auth.currentUser()?.uid),
+    );
     injector = inject(Injector);
 
     private host = inject<ElementRef<HTMLElement>>(ElementRef)
 
     constructor() {
-        effect(() => {
-            this.chatMessages();
-            const element = this.host.nativeElement;
 
-            let distanceToBottom = element.scrollHeight - element.clientHeight - element.scrollTop;
-
-            if (distanceToBottom < 100) {
-                afterNextRender(() => {
-                    element.scrollTop = element.scrollHeight;
-
-                }, {injector: this.injector});
-            }
-        })
     }
 }

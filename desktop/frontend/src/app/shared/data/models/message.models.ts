@@ -1,4 +1,5 @@
 export interface MessageAuthorModel {
+    uid: string;
     username: string;
     avatarPath: string;
 }

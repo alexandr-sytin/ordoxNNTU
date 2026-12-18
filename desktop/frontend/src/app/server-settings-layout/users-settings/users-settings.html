@@ -11,7 +11,7 @@
                 <div class="controls">
                     @if (user.isBanned) {
                         <button (click)="pardonUserReq(user.uid)">Unban</button>
-                    } @else {
+                    } @else if (canBan(user.uid)) {
                         <button class="ban" (click)="banUserReq(user.uid)">Ban</button>
                     }
                 </div>
